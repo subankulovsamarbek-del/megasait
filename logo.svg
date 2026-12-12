@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#26262a"/>
+      <stop offset="1" stop-color="#050505"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".72" cy="1" r=".75">
+      <stop offset="0" stop-color="#7CFF4F" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#7CFF4F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".45"/>
+      <stop offset=".45" stop-color="#fff" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#7CFF4F" stop-opacity=".55"/>
+    </linearGradient>
+    <linearGradient id="m" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#b9b9c0"/>
+    </linearGradient>
+    <linearGradient id="sg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C4FF9E"/>
+      <stop offset="1" stop-color="#5BEA3C"/>
+    </linearGradient>
+  </defs>
+  <!-- Плитка = окно браузера -->
+  <rect width="64" height="64" rx="18" fill="url(#bg)"/>
+  <rect width="64" height="64" rx="18" fill="url(#glow)"/>
+  <!-- Верхняя панель браузера: три точки и адресная строка -->
+  <path d="M1 17.5h62" stroke="#fff" stroke-opacity=".1" stroke-width="1"/>
+  <circle cx="11.5" cy="9.5" r="2.3" fill="#fff" fill-opacity=".28"/>
+  <circle cx="18.5" cy="9.5" r="2.3" fill="#fff" fill-opacity=".28"/>
+  <circle cx="25.5" cy="9.5" r="2.3" fill="#7CFF4F"/>
+  <rect x="32" y="7" width="22" height="5" rx="2.5" fill="#fff" fill-opacity=".1"/>
+  <rect x=".6" y=".6" width="62.8" height="62.8" rx="17.4" fill="none" stroke="url(#rim)" stroke-width="1.2"/>
+  <!-- Монограмма MS -->
+  <path d="M15 48V28l8.75 10.5L32.5 28v20" fill="none" stroke="url(#m)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M48.6 30.13A5 5 0 1 0 44.5 38A5 5 0 1 1 40.4 45.87" fill="none" stroke="url(#sg)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
