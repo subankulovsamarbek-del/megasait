@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/megaline", "destination": "https://megaline-laptop.vercel.app/" },
+    { "source": "/megaline/", "destination": "https://megaline-laptop.vercel.app/" },
+    { "source": "/assets/:path*", "destination": "https://megaline-laptop.vercel.app/assets/:path*" },
+    { "source": "/api/:path*", "destination": "https://megaline-laptop.vercel.app/api/:path*" }
+  ],
+  "headers": [
+    { "source": "/megaline", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
+  ]
+}
