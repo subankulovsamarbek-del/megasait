@@ -442,3 +442,12 @@ main { overflow: hidden; }
 @media (max-width: 420px) { html[lang="ky"] .nav-links { gap: 6px; } html[lang="ky"] .nav-links a { font-size: 12px; } }
 @media (max-width: 375px) { .nav .logo-tag { display: none; } .nav-links { gap: 6px; } .nav-links a { font-size: 12.5px; } }
 @media (max-width: 420px) { .display { font-size: 10.3vw; } }
+
+/* Доработка готового сайта */
+.upgrade { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; align-items: center; margin-top: 20px; text-align: left; }
+.upgrade h3 { font-size: 28px; font-weight: 700; margin-bottom: 10px; }
+.upgrade p { color: var(--muted); margin-bottom: 24px; }
+.upgrade li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.upgrade li:last-child { border-bottom: 0; }
+.upgrade li b { white-space: nowrap; }
+@media (max-width: 860px) { .upgrade { grid-template-columns: 1fr; gap: 24px; } }
