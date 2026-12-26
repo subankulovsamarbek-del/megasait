@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://megasait.vercel.app/sitemap.xml

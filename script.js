@@ -4,12 +4,21 @@
 const CONFIG = {
   // Номер WhatsApp только цифрами, с кодом страны, без + и пробелов. Пример: 996555123456
   whatsapp: "996998538553",
-  instagram: "https://instagram.com/your_studio",
-  telegram: "https://t.me/your_studio",
+  instagram: "https://www.instagram.com/megasait.kg/",
+  // Telegram пока нет. Когда появится — вставьте ссылку и верните иконку в index.html
+  telegram: "",
 };
 
 /* =========================================================
-   ПЕРЕВОДЫ RU / KG
+   ОТЗЫВЫ — только настоящие, с разрешения клиента.
+   Пока список пустой, блок на сайте не показывается.
+   Пример: { name: "Имя", role: "магазин такой-то", text: "Текст отзыва" },
+   ========================================================= */
+const REVIEWS = [
+];
+
+/* =========================================================
+   ПЕРЕВОДЫ RU / KG / EN
    ========================================================= */
 const I18N = {
   ru: {
@@ -27,7 +36,7 @@ const I18N = {
     "s2.t": "Сайт-визитка", "s2.d": "Несколько страниц о компании: услуги, цены, контакты.",
     "s3.t": "Интернет-магазин", "s3.d": "Каталог, корзина, оформление заказа и удобная админка.",
     "s4.t": "Поддержка сайта", "s4.d": "Обновляем контент, исправляем и улучшаем ваш сайт.",
-    "works.title": "Наши работы.", "works.sub": "Реальные проекты для реального бизнеса.",
+    "works.title": "Наши работы.", "works.sub": "Запущенный проект и концепты — откройте и посмотрите сами.",
     "works.tagShop": "Интернет-магазин", "works.tagLanding": "Лендинг", "works.tagCard": "Сайт-визитка",
     "works.megaline": "Интернет-магазин ноутбуков: каталог, корзина, заказ в WhatsApp.",
     "works.open": "Открыть сайт", "works.soon": "Скоро здесь",
@@ -36,7 +45,8 @@ const I18N = {
     "inc.1": "Корзина", "inc.2": "Оформление заказа", "inc.3": "Админка для добавления товаров",
     "inc.4": "Кнопки WhatsApp и Instagram", "inc.5": "Адаптив под телефон", "inc.6": "Быстрая загрузка и SEO",
     "prices.title": "Цены.", "prices.sub": "Честно и прозрачно. Точную стоимость назовём после обсуждения.",
-    "prices.from": "от", "prices.cur": "сом", "prices.btn": "Заказать", "prices.popular": "Популярный",
+    "p1.price": "<span>от</span> $100", "p2.price": "<span>от</span> $150", "p3.price": "<span>примерно</span> $200",
+    "prices.btn": "Заказать", "prices.popular": "Популярный",
     "p1.1": "Одна страница", "p1.2": "Форма заявки в WhatsApp", "p1.3": "Адаптив под телефон", "p1.4": "Запуск от 3 дней",
     "p2.1": "До 5 страниц", "p2.2": "Услуги, цены, контакты", "p2.3": "Кнопки соцсетей", "p2.4": "Базовая SEO-настройка",
     "p3.1": "Каталог и корзина", "p3.2": "Заказы в WhatsApp", "p3.3": "Админка для товаров", "p3.4": "Обучим пользоваться",
@@ -49,7 +59,7 @@ const I18N = {
     "q1": "Как вы работаете без офиса?",
     "a1": "Всё общение — в WhatsApp и Instagram, при необходимости созваниваемся по видео. Результат показываем по ссылке: вы смотрите сайт с телефона в любое время. Работаем с клиентами по всему Кыргызстану и в других странах.",
     "q2": "Сколько времени занимает разработка?",
-    "a2": "Лендинг — от 3 дней, сайт-визитка — от 5 дней, интернет-магазин — от 10 дней. Точный срок назовём после обсуждения задачи.",
+    "a2": "Лендинг — от 3 дней, сайт-визитка — от 5 дней, интернет-магазин — около 7 дней. Точный срок назовём после обсуждения задачи.",
     "q3": "Можно ли вносить правки?",
     "a3": "Да. Мы показываем сайт на каждом этапе, и вы можете попросить изменения до запуска.",
     "q4": "Что нужно от меня?",
@@ -66,6 +76,25 @@ const I18N = {
     "msg.hello": "Здравствуйте! Хочу заказать сайт.", "msg.name": "Имя", "msg.phone": "Телефон",
     "msg.type": "Тип сайта", "msg.comment": "Комментарий",
     "footer.text": "Работаем онлайн по Кыргызстану и всему миру.", "footer.rights": "Все права защищены.",
+    "works.concept": "Концепт",
+    "works.demo": "Открыть демо",
+    "works.you": "Место для вашего сайта",
+    "works.youT": "Ваш проект",
+    "works.youD": "Расскажите о бизнесе — придумаем сайт под вас.",
+    "reviews.title": "Отзывы клиентов.",
+    "works.d1": "Лендинг кофейни: меню, отзывы, часы работы и бронь столика.",
+    "works.d2": "Сайт салона красоты: услуги с ценами, мастера и запись.",
+    "works.d3": "Магазин одежды: каталог с фильтрами и рабочая корзина.",
+    "hours": "Отвечаем до 11 января: Пн, Ср, Пт 11:00–16:00; Вт, Чт, Сб, Вс 10:00–20:00 (Бишкек)",
+    "hours.later": "Пишите в любое время — ответим, как только сможем",
+    "q7": "Сайт будет полностью моим?",
+    "a7": "Да. После полной оплаты сайт ваш: дизайн, тексты и файлы остаются у вас.",
+    "q8": "Нужно ли платить за хостинг и домен?",
+    "a8": "Размещение сайта входит в цену, ежемесячной платы нам нет. Свой домен (например, .kg или .com) — по желанию: он покупается отдельно и оплачивается раз в год регистратору, мы поможем его подключить. Без него сайт работает на бесплатном адресе.",
+    "q9": "Что будет, если результат не понравится?",
+    "a9": "До запуска покажем сайт и внесём правки. Если после запуска найдётся ошибка с нашей стороны — исправим бесплатно.",
+    "q10": "Можно ли потом самому менять тексты и товары?",
+    "a10": "В интернет-магазине — да: товары меняются через админку, и мы покажем, как ей пользоваться. Если нужно поменять тексты на лендинге или визитке — напишите нам, поможем.",
   },
   kg: {
     "brand.tag": "веб-студия · сайттар", "nav.services": "Кызматтар", "nav.works": "Иштер", "nav.prices": "Баалар",
@@ -82,7 +111,7 @@ const I18N = {
     "s2.t": "Сайт-визитка", "s2.d": "Компания жөнүндө бир нече барак: кызматтар, баалар, байланыштар.",
     "s3.t": "Интернет-дүкөн", "s3.d": "Каталог, себет, буйрутма берүү жана ыңгайлуу админка.",
     "s4.t": "Сайтты колдоо", "s4.d": "Мазмунун жаңылайбыз, сайтыңызды оңдоп, жакшыртабыз.",
-    "works.title": "Биздин иштер.", "works.sub": "Чыныгы бизнес үчүн чыныгы долбоорлор.",
+    "works.title": "Биздин иштер.", "works.sub": "Ишке кирген долбоор жана концепттер — ачып, өзүңүз көрүңүз.",
     "works.tagShop": "Интернет-дүкөн", "works.tagLanding": "Лендинг", "works.tagCard": "Сайт-визитка",
     "works.megaline": "Ноутбук интернет-дүкөнү: каталог, себет, WhatsApp аркылуу буйрутма.",
     "works.open": "Сайтты ачуу", "works.soon": "Жакында",
@@ -91,7 +120,8 @@ const I18N = {
     "inc.1": "Себет", "inc.2": "Буйрутма берүү", "inc.3": "Товар кошуу үчүн админка",
     "inc.4": "WhatsApp жана Instagram баскычтары", "inc.5": "Телефонго ылайыкталган", "inc.6": "Тез жүктөлүү жана SEO",
     "prices.title": "Баалар.", "prices.sub": "Ачык жана так. Так бааны талкуулагандан кийин айтабыз.",
-    "prices.from": "", "prices.cur": "сомдон", "prices.btn": "Буйрутма берүү", "prices.popular": "Популярдуу",
+    "p1.price": "$100 <span>баштап</span>", "p2.price": "$150 <span>баштап</span>", "p3.price": "<span>болжол менен</span> $200",
+    "prices.btn": "Буйрутма берүү", "prices.popular": "Популярдуу",
     "p1.1": "Бир барак", "p1.2": "WhatsApp'ка өтүнмө формасы", "p1.3": "Телефонго ылайыкталган", "p1.4": "3 күндөн ишке киргизүү",
     "p2.1": "5 баракка чейин", "p2.2": "Кызматтар, баалар, байланыштар", "p2.3": "Соцтармак баскычтары", "p2.4": "Негизги SEO жөндөө",
     "p3.1": "Каталог жана себет", "p3.2": "WhatsApp аркылуу буйрутмалар", "p3.3": "Товарлар үчүн админка", "p3.4": "Колдонууга үйрөтөбүз",
@@ -104,7 +134,7 @@ const I18N = {
     "q1": "Кеңсесиз кантип иштейсиздер?",
     "a1": "Бардык байланыш — WhatsApp жана Instagram аркылуу, керек болсо видео аркылуу сүйлөшөбүз. Натыйжаны шилтеме аркылуу көрсөтөбүз: сайтты каалаган убакта телефондон көрө аласыз. Кыргызстандын бардык аймактарындагы жана башка өлкөлөрдөгү кардарлар менен иштейбиз.",
     "q2": "Иштеп чыгуу канча убакыт алат?",
-    "a2": "Лендинг — 3 күндөн, сайт-визитка — 5 күндөн, интернет-дүкөн — 10 күндөн. Так мөөнөттү тапшырманы талкуулагандан кийин айтабыз.",
+    "a2": "Лендинг — 3 күндөн, сайт-визитка — 5 күндөн, интернет-дүкөн — болжол менен 7 күн. Так мөөнөттү тапшырманы талкуулагандан кийин айтабыз.",
     "q3": "Оңдоо киргизсе болобу?",
     "a3": "Ооба. Сайтты ар бир этапта көрсөтөбүз, ишке киргизгенге чейин өзгөртүүлөрдү сурасаңыз болот.",
     "q4": "Менден эмне керек?",
@@ -121,8 +151,110 @@ const I18N = {
     "msg.hello": "Саламатсызбы! Сайт буйрутма кылгым келет.", "msg.name": "Аты", "msg.phone": "Телефон",
     "msg.type": "Сайттын түрү", "msg.comment": "Комментарий",
     "footer.text": "Кыргызстан жана бүт дүйнө боюнча онлайн иштейбиз.", "footer.rights": "Бардык укуктар корголгон.",
+    "works.concept": "Концепт",
+    "works.demo": "Демону ачуу",
+    "works.you": "Сиздин сайтыңыз үчүн орун",
+    "works.youT": "Сиздин долбоор",
+    "works.youD": "Бизнесиңиз жөнүндө айтып бериңиз — сизге ылайык сайт ойлоп табабыз.",
+    "reviews.title": "Кардарлардын пикирлери.",
+    "works.d1": "Кофейнянын лендинги: меню, пикирлер, иш убактысы жана үстөл ээлөө.",
+    "works.d2": "Сулуулук салонунун сайты: кызматтар жана баалар, усталар, жазылуу.",
+    "works.d3": "Кийим дүкөнү: чыпкалуу каталог жана иштеген себет.",
+    "hours": "11-январга чейин жооп беребиз: Дш, Шр, Жм 11:00–16:00; Шш, Бш, Иш, Жк 10:00–20:00 (Бишкек)",
+    "hours.later": "Каалаган убакта жазыңыз — мүмкүн болушунча тез жооп беребиз",
+    "q7": "Сайт толугу менен меники болобу?",
+    "a7": "Ооба. Толук төлөгөндөн кийин сайт сиздики: дизайн, тексттер жана файлдар сизде калат.",
+    "q8": "Хостинг жана домен үчүн төлөш керекпи?",
+    "a8": "Сайтты жайгаштыруу баага кирет, бизге ай сайын төлөбөйсүз. Өз домениңиз (мисалы, .kg же .com) — каалооңузча: ал өзүнчө сатылып алынат жана жылына бир жолу каттоочуга төлөнөт, туташтырууга жардам беребиз. Домен жок болсо, сайт акысыз даректе иштейт.",
+    "q9": "Жыйынтык жакпай калсачы?",
+    "a9": "Ишке киргизгенге чейин сайтты көрсөтүп, оңдоолорду киргизебиз. Ишке киргенден кийин биздин ката табылса — акысыз оңдойбуз.",
+    "q10": "Кийин тексттерди жана товарларды өзүм өзгөртө аламбы?",
+    "a10": "Интернет-дүкөндө — ооба: товарлар админка аркылуу өзгөрөт, кантип колдонууну көрсөтөбүз. Лендингде же визиткада текстти өзгөртүү керек болсо — бизге жазыңыз, жардам беребиз.",
+  },
+  en: {
+    "brand.tag": "web studio · websites", "nav.services": "Services", "nav.works": "Work", "nav.prices": "Pricing",
+    "nav.process": "How we work", "nav.faq": "FAQ", "nav.cta": "Contact",
+    "hero.eyebrow": "WEB STUDIO • ONLINE",
+    "hero.title": 'A website for your business. <span class="nowrap">Fast. Beautiful.</span>',
+    "hero.sub": "Online stores, landing pages and business card websites, built turnkey. We work online, wherever you are.",
+    "hero.cta1": "Order a website", "hero.cta2": "See our work",
+    "stats.v1": "from 3", "stats.u1": "days", "stats.l1": "development time",
+    "stats.l2": "online, no office", "stats.l3": "mobile-friendly", "stats.l4": "support after launch",
+    "services.title": "What we do.",
+    "services.sub": "Websites that bring in customers, not just look good.",
+    "s1.t": "Landing page", "s1.d": "A one-page website to promote a product or service. Collects leads.",
+    "s2.t": "Business card website", "s2.d": "A few pages about your company: services, prices, contacts.",
+    "s3.t": "Online store", "s3.d": "Catalog, cart, checkout and an easy admin panel.",
+    "s4.t": "Website support", "s4.d": "We update content, fix and improve your website.",
+    "works.title": "Our work.", "works.sub": "A live project and concept sites. Open them and see for yourself.",
+    "works.tagShop": "Online store", "works.tagLanding": "Landing page", "works.tagCard": "Business card website",
+    "works.megaline": "Laptop online store: catalog, cart, orders via WhatsApp.",
+    "works.open": "Open website", "works.soon": "Coming soon",
+    "works.p1": "New project", "works.phd": "Our next project will appear here.",
+    "inc.title": "What an online store includes.",
+    "inc.1": "Shopping cart", "inc.2": "Checkout", "inc.3": "Admin panel for adding products",
+    "inc.4": "WhatsApp and Instagram buttons", "inc.5": "Mobile-friendly design", "inc.6": "Fast loading and SEO",
+    "prices.title": "Pricing.", "prices.sub": "Honest and transparent. We'll give you the exact price after a short chat.",
+    "p1.price": "<span>from</span> $100", "p2.price": "<span>from</span> $150", "p3.price": "<span>about</span> $200",
+    "prices.btn": "Order", "prices.popular": "Popular",
+    "p1.1": "One page", "p1.2": "Lead form to WhatsApp", "p1.3": "Mobile-friendly", "p1.4": "Launch from 3 days",
+    "p2.1": "Up to 5 pages", "p2.2": "Services, prices, contacts", "p2.3": "Social media buttons", "p2.4": "Basic SEO setup",
+    "p3.1": "Catalog and cart", "p3.2": "Orders via WhatsApp", "p3.3": "Product admin panel", "p3.4": "We'll teach you to use it",
+    "process.title": "How we work online.", "process.sub": "No office, no meetings. Everything happens on your phone.",
+    "st1.t": "You message us on WhatsApp", "st1.d": "Tell us about your business and what website you need.",
+    "st2.t": "We discuss online", "st2.d": "We agree on the details, price and timeline.",
+    "st3.t": "We build the site and show you", "st3.d": "You view the result via a link and request changes.",
+    "st4.t": "Launch", "st4.d": "We publish the site, connect your domain and keep helping.",
+    "faq.title": "Questions and answers.",
+    "q1": "How do you work without an office?",
+    "a1": "All communication is via WhatsApp and Instagram, with video calls when needed. We share the result as a link, so you can view the site on your phone anytime. We work with clients all over Kyrgyzstan and in other countries.",
+    "q2": "How long does development take?",
+    "a2": "A landing page takes from 3 days, a business card website from 5 days, an online store in about 7 days. We'll give you the exact timeline after discussing your project.",
+    "q3": "Can I request changes?",
+    "a3": "Yes. We show you the site at every stage, and you can ask for changes before launch.",
+    "q4": "What do you need from me?",
+    "a4": "Your logo (if you have one), texts, photos of your products or services, and contacts. If something is missing, we'll help you prepare it.",
+    "q5": "How does payment work?",
+    "a5": "Usually 50% upfront before we start and 50% once the site is ready. You pay by transfer in whatever way suits you.",
+    "q6": "Do you offer support after launch?",
+    "a6": "Yes. We help with questions, updates and changes after the site goes live.",
+    "form.title": "Let's talk about your website?", "form.sub": "Fill out the form and WhatsApp will open with a ready message.",
+    "form.name": "Name", "form.namePh": "What should we call you", "form.phone": "Phone",
+    "form.type": "Website type", "form.unknown": "Not sure yet", "form.comment": "Comment",
+    "form.commentPh": "Briefly describe your business and task", "form.send": "Send",
+    "form.err": "Please enter your name and phone number.",
+    "msg.hello": "Hello! I'd like to order a website.", "msg.name": "Name", "msg.phone": "Phone",
+    "msg.type": "Website type", "msg.comment": "Comment",
+    "footer.text": "We work online across Kyrgyzstan and worldwide.", "footer.rights": "All rights reserved.",
+    "works.concept": "Concept",
+    "works.demo": "Open demo",
+    "works.you": "Your site could be here",
+    "works.youT": "Your project",
+    "works.youD": "Tell us about your business and we'll design a site for you.",
+    "reviews.title": "Client reviews.",
+    "works.d1": "Coffee shop landing page: menu, reviews, opening hours and table booking.",
+    "works.d2": "Beauty salon website: services with prices, team and booking.",
+    "works.d3": "Clothing store: catalog with filters and a working cart.",
+    "hours": "Until January 11 we reply Mon, Wed, Fri 11:00–16:00 and Tue, Thu, Sat, Sun 10:00–20:00 (Bishkek time)",
+    "hours.later": "Message us any time and we'll reply as soon as we can",
+    "q7": "Will the website be fully mine?",
+    "a7": "Yes. Once it's fully paid, the site is yours: the design, texts and files stay with you.",
+    "q8": "Do I need to pay for hosting and a domain?",
+    "a8": "Putting the site online is included in the price, and we charge no monthly fee. Your own domain (such as .kg or .com) is optional: it's bought separately and paid yearly to the registrar, and we'll help you connect it. Without one, the site runs on a free address.",
+    "q9": "What if I don't like the result?",
+    "a9": "We show you the site before launch and make changes. If you find a mistake of ours after launch, we fix it for free.",
+    "q10": "Can I change texts and products myself later?",
+    "a10": "In an online store, yes: products are edited in the admin panel, and we'll show you how to use it. To change texts on a landing page or business card site, message us and we'll help.",
   },
 };
+
+/* ---------- График ответов ----------
+   Тексты графика: "hours" в переводах выше. С этой даты вместо него
+   автоматически показывается "hours.later". */
+const HOURS_UNTIL = "2027-01-11T00:00:00+06:00";
+if (Date.now() >= Date.parse(HOURS_UNTIL)) {
+  Object.values(I18N).forEach((d) => (d["hours"] = d["hours.later"]));
+}
 
 /* ---------- Язык ---------- */
 let lang = "ru";
@@ -131,7 +263,7 @@ try { lang = localStorage.getItem("lang") || "ru"; } catch (e) {}
 function applyLang(next) {
   lang = I18N[next] ? next : "ru";
   const dict = I18N[lang];
-  document.documentElement.lang = lang === "kg" ? "ky" : "ru";
+  document.documentElement.lang = lang === "kg" ? "ky" : lang;
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const v = dict[el.dataset.i18n];
     if (v !== undefined) el.innerHTML = v;
@@ -153,6 +285,23 @@ document.querySelectorAll(".js-wa").forEach((a) => (a.href = waLink()));
 document.querySelectorAll(".js-ig").forEach((a) => (a.href = CONFIG.instagram));
 document.querySelectorAll(".js-tg").forEach((a) => (a.href = CONFIG.telegram));
 document.getElementById("year").textContent = new Date().getFullYear();
+
+/* ---------- Отзывы ---------- */
+if (REVIEWS.length) {
+  const grid = document.getElementById("reviewsGrid");
+  REVIEWS.forEach((r) => {
+    const card = document.createElement("article");
+    card.className = "card review reveal";
+    [["p", r.text], ["b", r.name], ["small", r.role]].forEach(([tag, text]) => {
+      if (!text) return;
+      const el = document.createElement(tag);
+      el.textContent = text;
+      card.appendChild(el);
+    });
+    grid.appendChild(card);
+  });
+  document.getElementById("reviews").hidden = false;
+}
 
 /* ---------- Мобильное меню ---------- */
 const burger = document.getElementById("burger");

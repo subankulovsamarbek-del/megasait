@@ -5,9 +5,9 @@
   <script>document.documentElement.classList.add("js")</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Megasait — сайты для бизнеса</title>
-  <meta name="claude:search" content="Одностраничный сайт веб-студии Megasait в тёмном стиле Apple с салатовым акцентом. Услуги, портфолио, цены, шаги работы, вопросы и ответы, форма заявки в WhatsApp и чат-бот. Переключатель языка RU/KG. Лендинг студии по созданию сайтов.">
-  <meta name="description" content="Веб-студия Megasait: интернет-магазины, лендинги и сайты-визитки под ключ от 3 дней. Работаем онлайн по всему Кыргызстану и другим странам. Цены от 15 000 сом.">
-  <meta name="keywords" content="создание сайтов, сайт под ключ, интернет-магазин, лендинг, сайт-визитка, веб-студия, Бишкек, Кыргызстан">
+  <meta name="claude:search" content="Одностраничный сайт веб-студии Megasait в тёмном стиле Apple с салатовым акцентом. Услуги, портфолио, цены, шаги работы, вопросы и ответы, форма заявки в WhatsApp и чат-бот. Переключатель языка RU/KG/EN. Лендинг студии по созданию сайтов.">
+  <meta name="description" content="Веб-студия Megasait: интернет-магазины, лендинги и сайты-визитки под ключ от 3 дней. Работаем онлайн по всему Кыргызстану и другим странам. Цены от $100.">
+  <meta name="keywords" content="создание сайтов, сайт под ключ, интернет-магазин, лендинг, сайт-визитка, веб-студия, Бишкек, Кыргызстан, website development, web studio">
   <meta name="theme-color" content="#000000">
   <meta name="robots" content="index, follow">
   <meta property="og:type" content="website">
@@ -17,6 +17,12 @@
   <meta name="application-name" content="Megasait">
   <meta name="apple-mobile-web-app-title" content="Megasait">
   <meta property="og:description" content="Интернет-магазины, лендинги и сайты-визитки под ключ. Работаем онлайн — из любого города.">
+  <meta property="og:url" content="https://megasait.vercel.app/">
+  <meta property="og:image" content="https://megasait.vercel.app/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://megasait.vercel.app/">
   <link rel="icon" href="logo.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,9 +34,11 @@
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "name": "Megasait",
+    "url": "https://megasait.vercel.app/",
+    "image": "https://megasait.vercel.app/og.jpg",
     "description": "Создание сайтов для бизнеса под ключ: лендинги, сайты-визитки, интернет-магазины. Работаем онлайн.",
     "areaServed": ["KG", "KZ", "RU", "UZ"],
-    "priceRange": "от 15 000 сом"
+    "priceRange": "$100–$200"
   }
   </script>
 </head>
@@ -51,6 +59,7 @@
       <div class="lang" role="group" aria-label="Язык">
         <button type="button" data-lang="ru" class="active">RU</button>
         <button type="button" data-lang="kg">KG</button>
+        <button type="button" data-lang="en">EN</button>
       </div>
       <a href="#order" class="btn btn-primary btn-sm nav-cta" data-i18n="nav.cta">Связаться</a>
       <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span></button>
@@ -120,7 +129,7 @@
   <!-- ============ 4. ПОРТФОЛИО ============ -->
   <section class="section" id="works">
     <h2 class="h2 reveal" data-i18n="works.title">Наши работы.</h2>
-    <p class="lead reveal" data-i18n="works.sub">Реальные проекты для реального бизнеса.</p>
+    <p class="lead reveal" data-i18n="works.sub">Запущенный проект и концепты — откройте и посмотрите сами.</p>
 
     <div class="works">
       <!-- Работа 1: Megaline -->
@@ -139,24 +148,66 @@
         </div>
       </article>
 
-      <!-- Заглушки: замените на свои работы -->
+      <!-- Концепты: демо-сайты студии -->
       <article class="work reveal">
-        <div class="work-media" data-zoom><div class="shot shot-ph ph1"><span data-i18n="works.soon">Скоро здесь</span></div></div>
-        <div class="work-info"><span class="tag" data-i18n="works.tagLanding">Лендинг</span><h3 data-i18n="works.p1">Новый проект</h3><p data-i18n="works.phd">Здесь появится следующая работа.</p></div>
+        <div class="work-media" data-zoom>
+          <picture class="shot">
+            <source srcset="demo/coffee.webp" type="image/webp">
+            <img src="demo/coffee.jpg" width="1600" height="1000" alt="Концепт сайта кофейни Zerno Coffee" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="work-info">
+          <span class="tag" data-i18n="works.tagLanding">Лендинг</span> <span class="tag tag-concept" data-i18n="works.concept">Концепт</span>
+          <h3>Zerno Coffee</h3>
+          <p data-i18n="works.d1">Лендинг кофейни: меню, отзывы, часы работы и бронь столика.</p>
+          <a href="demo/coffee/index.html" target="_blank" rel="noopener" class="btn btn-ghost btn-sm"><span data-i18n="works.demo">Открыть демо</span> ↗</a>
+        </div>
       </article>
       <article class="work reveal">
-        <div class="work-media" data-zoom><div class="shot shot-ph ph2"><span data-i18n="works.soon">Скоро здесь</span></div></div>
-        <div class="work-info"><span class="tag" data-i18n="works.tagCard">Сайт-визитка</span><h3 data-i18n="works.p1">Новый проект</h3><p data-i18n="works.phd">Здесь появится следующая работа.</p></div>
+        <div class="work-media" data-zoom>
+          <picture class="shot">
+            <source srcset="demo/salon.webp" type="image/webp">
+            <img src="demo/salon.jpg" width="1600" height="1000" alt="Концепт сайта салона красоты Nurai Beauty" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="work-info">
+          <span class="tag" data-i18n="works.tagCard">Сайт-визитка</span> <span class="tag tag-concept" data-i18n="works.concept">Концепт</span>
+          <h3>Nurai Beauty</h3>
+          <p data-i18n="works.d2">Сайт салона красоты: услуги с ценами, мастера и запись.</p>
+          <a href="demo/salon/index.html" target="_blank" rel="noopener" class="btn btn-ghost btn-sm"><span data-i18n="works.demo">Открыть демо</span> ↗</a>
+        </div>
       </article>
       <article class="work reveal">
-        <div class="work-media" data-zoom><div class="shot shot-ph ph3"><span data-i18n="works.soon">Скоро здесь</span></div></div>
-        <div class="work-info"><span class="tag" data-i18n="works.tagShop">Интернет-магазин</span><h3 data-i18n="works.p1">Новый проект</h3><p data-i18n="works.phd">Здесь появится следующая работа.</p></div>
+        <div class="work-media" data-zoom>
+          <picture class="shot">
+            <source srcset="demo/shop.webp" type="image/webp">
+            <img src="demo/shop.jpg" width="1600" height="1000" alt="Концепт магазина одежды KIYIM Store" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="work-info">
+          <span class="tag" data-i18n="works.tagShop">Интернет-магазин</span> <span class="tag tag-concept" data-i18n="works.concept">Концепт</span>
+          <h3>KIYIM Store</h3>
+          <p data-i18n="works.d3">Магазин одежды: каталог с фильтрами и рабочая корзина.</p>
+          <a href="demo/shop/index.html" target="_blank" rel="noopener" class="btn btn-ghost btn-sm"><span data-i18n="works.demo">Открыть демо</span> ↗</a>
+        </div>
       </article>
+      <!-- Приглашение вместо последней карточки -->
       <article class="work reveal">
-        <div class="work-media" data-zoom><div class="shot shot-ph ph4"><span data-i18n="works.soon">Скоро здесь</span></div></div>
-        <div class="work-info"><span class="tag" data-i18n="works.tagLanding">Лендинг</span><h3 data-i18n="works.p1">Новый проект</h3><p data-i18n="works.phd">Здесь появится следующая работа.</p></div>
+        <div class="work-media" data-zoom><div class="shot shot-ph ph1"><span data-i18n="works.you">Место для вашего сайта</span></div></div>
+        <div class="work-info">
+          <h3 data-i18n="works.youT">Ваш проект</h3>
+          <p data-i18n="works.youD">Расскажите о бизнесе — придумаем сайт под вас.</p>
+          <a href="#order" class="btn btn-primary btn-sm" data-i18n="hero.cta1">Заказать сайт</a>
+        </div>
       </article>
     </div>
+  </section>
+
+  <!-- ============ ОТЗЫВЫ ============
+       Блок скрыт, пока список REVIEWS в script.js пустой -->
+  <section class="section" id="reviews" hidden>
+    <h2 class="h2 reveal" data-i18n="reviews.title">Отзывы клиентов.</h2>
+    <div class="grid grid-3" id="reviewsGrid"></div>
   </section>
 
   <!-- ============ 5. ЧТО ВХОДИТ В МАГАЗИН ============ -->
@@ -181,7 +232,7 @@
     <div class="grid grid-3 prices">
       <article class="card price reveal">
         <h3 data-i18n="s1.t">Лендинг</h3>
-        <div class="amount"><span data-i18n="prices.from">от</span> 15 000 <span data-i18n="prices.cur">сом</span></div>
+        <div class="amount" data-i18n="p1.price"><span>от</span> $100</div>
         <ul class="checks small">
           <li data-i18n="p1.1">Одна страница</li>
           <li data-i18n="p1.2">Форма заявки в WhatsApp</li>
@@ -192,7 +243,7 @@
       </article>
       <article class="card price reveal">
         <h3 data-i18n="s2.t">Сайт-визитка</h3>
-        <div class="amount"><span data-i18n="prices.from">от</span> 25 000 <span data-i18n="prices.cur">сом</span></div>
+        <div class="amount" data-i18n="p2.price"><span>от</span> $150</div>
         <ul class="checks small">
           <li data-i18n="p2.1">До 5 страниц</li>
           <li data-i18n="p2.2">Услуги, цены, контакты</li>
@@ -204,7 +255,7 @@
       <article class="card price popular reveal">
         <span class="badge" data-i18n="prices.popular">Популярный</span>
         <h3 data-i18n="s3.t">Интернет-магазин</h3>
-        <div class="amount"><span data-i18n="prices.from">от</span> 50 000 <span data-i18n="prices.cur">сом</span></div>
+        <div class="amount" data-i18n="p3.price"><span>примерно</span> $200</div>
         <ul class="checks small">
           <li data-i18n="p3.1">Каталог и корзина</li>
           <li data-i18n="p3.2">Заказы в WhatsApp</li>
@@ -233,11 +284,15 @@
     <h2 class="h2 reveal" data-i18n="faq.title">Вопросы и ответы.</h2>
     <div class="faq">
       <div class="qa reveal"><button class="q" aria-expanded="false"><span data-i18n="q1">Как вы работаете без офиса?</span><i></i></button><div class="a"><p data-i18n="a1">Всё общение — в WhatsApp и Instagram, при необходимости созваниваемся по видео. Результат показываем по ссылке: вы смотрите сайт с телефона в любое время. Работаем с клиентами по всему Кыргызстану и в других странах.</p></div></div>
-      <div class="qa reveal"><button class="q" aria-expanded="false"><span data-i18n="q2">Сколько времени занимает разработка?</span><i></i></button><div class="a"><p data-i18n="a2">Лендинг — от 3 дней, сайт-визитка — от 5 дней, интернет-магазин — от 10 дней. Точный срок назовём после обсуждения задачи.</p></div></div>
+      <div class="qa reveal"><button class="q" aria-expanded="false"><span data-i18n="q2">Сколько времени занимает разработка?</span><i></i></button><div class="a"><p data-i18n="a2">Лендинг — от 3 дней, сайт-визитка — от 5 дней, интернет-магазин — около 7 дней. Точный срок назовём после обсуждения задачи.</p></div></div>
       <div class="qa reveal"><button class="q" aria-expanded="false"><span data-i18n="q3">Можно ли вносить правки?</span><i></i></button><div class="a"><p data-i18n="a3">Да. Мы показываем сайт на каждом этапе, и вы можете попросить изменения до запуска.</p></div></div>
       <div class="qa reveal"><button class="q" aria-expanded="false"><span data-i18n="q4">Что нужно от меня?</span><i></i></button><div class="a"><p data-i18n="a4">Логотип (если есть), тексты, фото товаров или услуг и контакты. Если чего-то нет — поможем подготовить.</p></div></div>
       <div class="qa reveal"><button class="q" aria-expanded="false"><span data-i18n="q5">Как происходит оплата?</span><i></i></button><div class="a"><p data-i18n="a5">Обычно 50% предоплата перед началом работы и 50% после готовности сайта. Оплата переводом удобным для вас способом.</p></div></div>
       <div class="qa reveal"><button class="q" aria-expanded="false"><span data-i18n="q6">Есть ли поддержка после запуска?</span><i></i></button><div class="a"><p data-i18n="a6">Да. Помогаем с вопросами, обновлениями и правками и после запуска сайта.</p></div></div>
+      <div class="qa reveal"><button class="q" aria-expanded="false"><span data-i18n="q7">Сайт будет полностью моим?</span><i></i></button><div class="a"><p data-i18n="a7">Да. После полной оплаты сайт ваш: дизайн, тексты и файлы остаются у вас.</p></div></div>
+      <div class="qa reveal"><button class="q" aria-expanded="false"><span data-i18n="q8">Нужно ли платить за хостинг и домен?</span><i></i></button><div class="a"><p data-i18n="a8">Размещение сайта входит в цену, ежемесячной платы нам нет. Свой домен (например, .kg или .com) — по желанию: он покупается отдельно и оплачивается раз в год регистратору, мы поможем его подключить. Без него сайт работает на бесплатном адресе.</p></div></div>
+      <div class="qa reveal"><button class="q" aria-expanded="false"><span data-i18n="q9">Что будет, если результат не понравится?</span><i></i></button><div class="a"><p data-i18n="a9">До запуска покажем сайт и внесём правки. Если после запуска найдётся ошибка с нашей стороны — исправим бесплатно.</p></div></div>
+      <div class="qa reveal"><button class="q" aria-expanded="false"><span data-i18n="q10">Можно ли потом самому менять тексты и товары?</span><i></i></button><div class="a"><p data-i18n="a10">В интернет-магазине — да: товары меняются через админку, и мы покажем, как ей пользоваться. Если нужно поменять тексты на лендинге или визитке — напишите нам, поможем.</p></div></div>
     </div>
   </section>
 
@@ -272,6 +327,7 @@
       </div>
       <p class="form-error full" id="formError" role="alert"></p>
       <button type="submit" class="btn btn-primary btn-block full" data-i18n="form.send">Отправить</button>
+      <p class="hours-note full" data-i18n="hours">Отвечаем до 11 января: Пн, Ср, Пт 11:00–16:00; Вт, Чт, Сб, Вс 10:00–20:00 (Бишкек)</p>
     </form>
   </section>
 </main>
@@ -280,10 +336,10 @@
 <footer class="footer">
   <a href="#top" class="brand" aria-label="Megasait — на главную"><img src="logo.svg" class="logo-mark" width="32" height="32" alt=""><span class="logo-text"><span class="logo-word">megasait<b>.</b></span><span class="logo-tag" data-i18n="brand.tag">веб-студия · сайты</span></span></a>
   <p data-i18n="footer.text">Работаем онлайн по Кыргызстану и всему миру.</p>
+  <p data-i18n="hours">Отвечаем до 11 января: Пн, Ср, Пт 11:00–16:00; Вт, Чт, Сб, Вс 10:00–20:00 (Бишкек)</p>
   <div class="socials">
     <a class="js-wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .9a5 5 0 0 1-2.4-2.4l.9-1-1-2z"/></svg></a>
     <a class="js-ig" href="#" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg></a>
-    <a class="js-tg" href="#" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21 4 2.8 11.1c-.8.3-.8 1.4 0 1.7L7.5 14.5 9.3 20c.2.6 1 .8 1.5.3l2.6-2.4 4.6 3.4c.6.4 1.4.1 1.6-.6L22 5.2c.2-.8-.4-1.4-1-1.2z"/><path d="m7.5 14.5 9.5-6.5-6.5 7.3"/></svg></a>
   </div>
   <p class="copy">© <span id="year">2026</span> Megasait. <span data-i18n="footer.rights">Все права защищены.</span></p>
 </footer>
@@ -319,5 +375,7 @@
 
 <script src="script.js" defer></script>
 <script src="chat.js" defer></script>
+<!-- Счётчик посетителей: включите Analytics в проекте на Vercel -->
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

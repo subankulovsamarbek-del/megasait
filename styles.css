@@ -436,3 +436,10 @@ main { overflow: hidden; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .reveal { opacity: 1; transform: none; }
 }
+
+/* ---------- Дополнения: концепты, отзывы, часы ответа ---------- */
+.tag-concept { color: var(--muted); background: rgba(255, 255, 255, .07); }
+.hours-note { text-align: center; color: var(--muted); font-size: 14px; }
+.review { display: flex; flex-direction: column; gap: 6px; text-align: left; }
+.review p { flex: 1; margin-bottom: 14px; }
+.review small { color: var(--muted); }
