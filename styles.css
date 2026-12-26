@@ -443,3 +443,4 @@ main { overflow: hidden; }
 .review { display: flex; flex-direction: column; gap: 6px; text-align: left; }
 .review p { flex: 1; margin-bottom: 14px; }
 .review small { color: var(--muted); }
+.work-btns { display: flex; flex-wrap: wrap; gap: 10px; }

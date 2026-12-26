@@ -95,6 +95,18 @@ const I18N = {
     "a9": "До запуска покажем сайт и внесём правки. Если после запуска найдётся ошибка с нашей стороны — исправим бесплатно.",
     "q10": "Можно ли потом самому менять тексты и товары?",
     "a10": "В интернет-магазине — да: товары меняются через админку, и мы покажем, как ей пользоваться. Если нужно поменять тексты на лендинге или визитке — напишите нам, поможем.",
+    "why.title": "Почему мы.",
+    "why.sub": "Всё просто и понятно с первого сообщения.",
+    "w1.t": "Сайт видно до запуска",
+    "w2.t": "Цена известна заранее",
+    "w3.t": "Свои ошибки исправляем бесплатно",
+    "w4.t": "Помогаем после запуска",
+    "w1.d": "Показываем по ссылке каждый этап, вы просите правки.",
+    "w2.d": "Обсуждаем задачу и называем стоимость до начала работы.",
+    "w3.d": "Нашли нашу ошибку после запуска — напишите, починим.",
+    "w4.d": "Отвечаем на вопросы, обновляем и улучшаем сайт.",
+    "works.like": "Хочу такой же",
+    "msg.like": "Здравствуйте! Хочу такой же сайт, как демо",
   },
   kg: {
     "brand.tag": "веб-студия · сайттар", "nav.services": "Кызматтар", "nav.works": "Иштер", "nav.prices": "Баалар",
@@ -170,6 +182,18 @@ const I18N = {
     "a9": "Ишке киргизгенге чейин сайтты көрсөтүп, оңдоолорду киргизебиз. Ишке киргенден кийин биздин ката табылса — акысыз оңдойбуз.",
     "q10": "Кийин тексттерди жана товарларды өзүм өзгөртө аламбы?",
     "a10": "Интернет-дүкөндө — ооба: товарлар админка аркылуу өзгөрөт, кантип колдонууну көрсөтөбүз. Лендингде же визиткада текстти өзгөртүү керек болсо — бизге жазыңыз, жардам беребиз.",
+    "why.title": "Эмне үчүн биз.",
+    "why.sub": "Биринчи билдирүүдөн тарта баары жөнөкөй жана түшүнүктүү.",
+    "w1.t": "Сайтты алдын ала көрөсүз",
+    "w1.d": "Ар бир этапты шилтеме аркылуу көрсөтөбүз, оңдоолорду сурасаңыз болот.",
+    "w2.t": "Баасы алдын ала белгилүү",
+    "w2.d": "Тапшырманы талкуулап, бааны иш башталганга чейин айтабыз.",
+    "w3.t": "Өз катабызды акысыз оңдойбуз",
+    "w3.d": "Ишке киргенден кийин биздин ката табылса — жазыңыз, оңдойбуз.",
+    "w4.t": "Кийин да жардам беребиз",
+    "w4.d": "Суроолорго жооп беребиз, сайтты жаңылап, жакшыртабыз.",
+    "works.like": "Ушундай сайт керек",
+    "msg.like": "Саламатсызбы! Мага ушул демодогудай сайт керек:",
   },
   en: {
     "brand.tag": "web studio · websites", "nav.services": "Services", "nav.works": "Work", "nav.prices": "Pricing",
@@ -245,6 +269,18 @@ const I18N = {
     "a9": "We show you the site before launch and make changes. If you find a mistake of ours after launch, we fix it for free.",
     "q10": "Can I change texts and products myself later?",
     "a10": "In an online store, yes: products are edited in the admin panel, and we'll show you how to use it. To change texts on a landing page or business card site, message us and we'll help.",
+    "why.title": "Why us.",
+    "why.sub": "Simple and clear from the first message.",
+    "w1.t": "See it before launch",
+    "w1.d": "We share a link at every stage, and you ask for changes.",
+    "w2.t": "Price agreed upfront",
+    "w2.d": "We discuss your project and name the price before we start.",
+    "w3.t": "We fix our mistakes for free",
+    "w3.d": "Found a mistake of ours after launch? Message us and we'll fix it.",
+    "w4.t": "Help after launch",
+    "w4.d": "We answer questions, update and improve your site.",
+    "works.like": "I want one like this",
+    "msg.like": "Hello! I'd like a website like the demo",
   },
 };
 
@@ -284,6 +320,12 @@ const waLink = (text) => `https://wa.me/${CONFIG.whatsapp}${text ? `?text=${enco
 document.querySelectorAll(".js-wa").forEach((a) => (a.href = waLink()));
 document.querySelectorAll(".js-ig").forEach((a) => (a.href = CONFIG.instagram));
 document.querySelectorAll(".js-tg").forEach((a) => (a.href = CONFIG.telegram));
+// Кнопки «Хочу такой же» под демо-сайтами: WhatsApp с готовым сообщением
+function updateLikeLinks() {
+  document.querySelectorAll("[data-like]").forEach((a) => (a.href = waLink(`${I18N[lang]["msg.like"]} «${a.dataset.like}»`)));
+}
+updateLikeLinks();
+document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", updateLikeLinks));
 document.getElementById("year").textContent = new Date().getFullYear();
 
 /* ---------- Отзывы ---------- */

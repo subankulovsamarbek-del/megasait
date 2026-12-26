@@ -160,7 +160,10 @@
           <span class="tag" data-i18n="works.tagLanding">Лендинг</span> <span class="tag tag-concept" data-i18n="works.concept">Концепт</span>
           <h3>Zerno Coffee</h3>
           <p data-i18n="works.d1">Лендинг кофейни: меню, отзывы, часы работы и бронь столика.</p>
-          <a href="demo/coffee/index.html" target="_blank" rel="noopener" class="btn btn-ghost btn-sm"><span data-i18n="works.demo">Открыть демо</span> ↗</a>
+          <div class="work-btns">
+            <a href="demo/coffee/index.html" target="_blank" rel="noopener" class="btn btn-ghost btn-sm"><span data-i18n="works.demo">Открыть демо</span> ↗</a>
+            <a href="#order" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-like="Zerno Coffee" data-i18n="works.like">Хочу такой же</a>
+          </div>
         </div>
       </article>
       <article class="work reveal">
@@ -174,7 +177,10 @@
           <span class="tag" data-i18n="works.tagCard">Сайт-визитка</span> <span class="tag tag-concept" data-i18n="works.concept">Концепт</span>
           <h3>Nurai Beauty</h3>
           <p data-i18n="works.d2">Сайт салона красоты: услуги с ценами, мастера и запись.</p>
-          <a href="demo/salon/index.html" target="_blank" rel="noopener" class="btn btn-ghost btn-sm"><span data-i18n="works.demo">Открыть демо</span> ↗</a>
+          <div class="work-btns">
+            <a href="demo/salon/index.html" target="_blank" rel="noopener" class="btn btn-ghost btn-sm"><span data-i18n="works.demo">Открыть демо</span> ↗</a>
+            <a href="#order" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-like="Nurai Beauty" data-i18n="works.like">Хочу такой же</a>
+          </div>
         </div>
       </article>
       <article class="work reveal">
@@ -188,7 +194,10 @@
           <span class="tag" data-i18n="works.tagShop">Интернет-магазин</span> <span class="tag tag-concept" data-i18n="works.concept">Концепт</span>
           <h3>KIYIM Store</h3>
           <p data-i18n="works.d3">Магазин одежды: каталог с фильтрами и рабочая корзина.</p>
-          <a href="demo/shop/index.html" target="_blank" rel="noopener" class="btn btn-ghost btn-sm"><span data-i18n="works.demo">Открыть демо</span> ↗</a>
+          <div class="work-btns">
+            <a href="demo/shop/index.html" target="_blank" rel="noopener" class="btn btn-ghost btn-sm"><span data-i18n="works.demo">Открыть демо</span> ↗</a>
+            <a href="#order" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-like="KIYIM Store" data-i18n="works.like">Хочу такой же</a>
+          </div>
         </div>
       </article>
       <!-- Приглашение вместо последней карточки -->
@@ -222,6 +231,34 @@
         <li data-i18n="inc.5">Адаптив под телефон</li>
         <li data-i18n="inc.6">Быстрая загрузка и SEO</li>
       </ul>
+    </div>
+  </section>
+
+  <!-- ============ ПОЧЕМУ МЫ ============ -->
+  <section class="section" id="why">
+    <h2 class="h2 reveal" data-i18n="why.title">Почему мы.</h2>
+    <p class="lead reveal" data-i18n="why.sub">Всё просто и понятно с первого сообщения.</p>
+    <div class="grid grid-4">
+      <article class="card service reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3 data-i18n="w1.t">Сайт видно до запуска</h3>
+        <p data-i18n="w1.d">Показываем по ссылке каждый этап, вы просите правки.</p>
+      </article>
+      <article class="card service reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M20 13l-7 7a1.8 1.8 0 0 1-2.6 0L4 13.6V4h9.6l6.4 6.4a1.8 1.8 0 0 1 0 2.6z"/><circle cx="8.5" cy="8.5" r="1"/></svg></div>
+        <h3 data-i18n="w2.t">Цена известна заранее</h3>
+        <p data-i18n="w2.d">Обсуждаем задачу и называем стоимость до начала работы.</p>
+      </article>
+      <article class="card service reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.8-3.4 8-8 9-4.6-1-8-4.2-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
+        <h3 data-i18n="w3.t">Свои ошибки исправляем бесплатно</h3>
+        <p data-i18n="w3.d">Нашли нашу ошибку после запуска — напишите, починим.</p>
+      </article>
+      <article class="card service reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z"/><path d="M8.5 9.5h7"/></svg></div>
+        <h3 data-i18n="w4.t">Помогаем после запуска</h3>
+        <p data-i18n="w4.d">Отвечаем на вопросы, обновляем и улучшаем сайт.</p>
+      </article>
     </div>
   </section>
 
