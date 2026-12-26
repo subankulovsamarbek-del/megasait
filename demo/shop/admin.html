@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Админка KIYIM — учебный пример Megasait</title>
+  <meta name="robots" content="noindex">
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink: #101114; --muted: #6b707b; --line: #e3e5e9; --acc: #3d5afe; --soft: #f4f5f7; }
+    * { box-sizing: border-box; min-width: 0; }
+    [hidden] { display: none !important; }
+    body { margin: 0; font: 16px/1.5 "Inter", system-ui, sans-serif; background: var(--soft); color: var(--ink); }
+    a { color: inherit; }
+    h1, h2 { font-family: "Unbounded", sans-serif; margin: 0; line-height: 1.15; }
+    h1 { font-size: 24px; } h2 { font-size: 20px; }
+    .demo-bar { background: #111; color: #ddd; font-size: 13px; text-align: center; padding: 8px 12px; }
+    .demo-bar a { color: #7CFF4F; font-weight: 600; text-decoration: none; }
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 28px 20px 100px; }
+    .box { background: #fff; border-radius: 22px; padding: 24px; }
+    .login { max-width: 380px; margin: 8vh auto 0; }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+    .acts { display: flex; gap: 8px; flex-wrap: wrap; }
+    button, .btn { font: 600 15px/1 "Inter", system-ui, sans-serif; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: #e9ebef; color: var(--ink); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+    .main { background: var(--acc); color: #fff; }
+    .del { color: #c62828; }
+    label { display: block; font-size: 14px; font-weight: 600; margin-top: 14px; }
+    input, select { width: 100%; height: 48px; margin-top: 6px; padding: 0 14px; font: 16px "Inter", system-ui, sans-serif; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); }
+    input[type=file] { padding: 11px 14px; }
+    :focus-visible { outline: 3px solid #a9b7ff; outline-offset: 1px; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+    .err { color: #c62828; min-height: 24px; margin: 10px 0 0; font-size: 14px; }
+    .hint { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+    #form { margin-bottom: 20px; }
+    .row { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .row:last-child { border: 0; }
+    .th { width: 56px; height: 66px; flex: none; border-radius: 12px; overflow: hidden; display: grid; place-items: center; }
+    .th svg { width: 62%; }
+    .info { flex: 1; overflow-wrap: anywhere; }
+    .info small { display: block; color: var(--muted); }
+    #toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); background: #111; color: #fff; padding: 12px 20px; border-radius: 16px; display: flex; gap: 14px; align-items: center; }
+    #toast button { background: #333; color: #fff; }
+    @media (max-width: 620px) { .two { grid-template-columns: 1fr; } .row { flex-wrap: wrap; } .row .acts { width: 100%; } .row .acts button { flex: 1; } }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">Учебная админка: изменения видны только на вашем устройстве. Сделано в <a href="../../index.html">Megasait</a></div>
+  <div class="wrap">
+    <form class="box login" id="login">
+      <h1>Вход в админку</h1>
+      <label for="pass">Пароль</label>
+      <input id="pass" type="password" autocomplete="off">
+      <p class="hint">Это пример, поэтому пароль открыт: <b>1234</b></p>
+      <p class="err" id="passErr" role="alert"></p>
+      <button class="main">Войти</button>
+    </form>
+
+    <div id="panel" hidden>
+      <div class="top">
+        <h1>Товары: <span id="count"></span></h1>
+        <div class="acts">
+          <a class="btn" href="index.html">Открыть магазин</a>
+          <button type="button" class="main" id="add">+ Добавить товар</button>
+        </div>
+      </div>
+      <form class="box" id="form" hidden novalidate>
+        <h2 id="formTitle"></h2>
+        <div class="two">
+          <label>Название<input id="fName" maxlength="60"></label>
+          <label>Цена, сом<input id="fPrice" type="number" inputmode="numeric" min="1" max="1000000"></label>
+          <label>Описание<input id="fText" maxlength="80"></label>
+          <label>Раздел<select id="fCat"><option value="top">Футболки и худи</option><option value="outer">Куртки</option><option value="acc">Аксессуары</option></select></label>
+          <label>Метка (не обязательно)<input id="fTag" maxlength="14" placeholder="Хит, Новинка, −20%"></label>
+          <label>Фото (не обязательно)<input id="fPhoto" type="file" accept="image/*"></label>
+        </div>
+        <p class="err" id="formErr" role="alert"></p>
+        <div class="acts"><button class="main">Сохранить</button><button type="button" id="cancel">Отмена</button></div>
+      </form>
+      <div class="box" id="list"></div>
+      <p class="hint">Нажали что-то не то? <button type="button" id="reset">Вернуть всё как было</button></p>
+    </div>
+  </div>
+  <div id="toast" role="status" hidden><span id="toastText"></span><button type="button" id="undo">Вернуть</button></div>
+
+  <script src="goods.js"></script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const LOOK = { top: ["tee", "#3d5afe", "linear-gradient(160deg,#dfe5ff,#a9b7ff)"], outer: ["jacket", "#7a7d4a", "linear-gradient(160deg,#f2f1e6,#d8d6b8)"], acc: ["bag", "#ff7a59", "linear-gradient(160deg,#fff,#ffe0d6)"] };
+    let goods = loadGoods(), editing = null, before = null, timer;
+
+    function draw() {
+      $("count").textContent = goods.length;
+      $("list").innerHTML = goods.map((g) => `
+        <div class="row"><div class="th" style="background:${g.bg}">${art(g)}</div>
+          <div class="info"><b>${esc(g.t)}</b><small>${esc(g.s)}</small>${som(g.p)}${g.tag ? " · " + esc(g.tag) : ""}</div>
+          <div class="acts"><button type="button" data-edit="${g.id}">Изменить</button><button type="button" class="del" data-del="${g.id}">Удалить</button></div></div>`).join("") || "<p>Товаров пока нет. Нажмите «Добавить товар».</p>";
+    }
+    function toast(text, undo) {
+      $("toastText").textContent = text; $("undo").hidden = !undo; $("toast").hidden = false;
+      clearTimeout(timer); timer = setTimeout(() => ($("toast").hidden = true), undo ? 7000 : 3000);
+    }
+    // Сохраняет новый список; если память браузера полная, оставляет старый
+    function commit(next, text, undo) {
+      if (!saveGoods(next)) return false;
+      before = goods; goods = next; draw(); toast(text, undo); return true;
+    }
+    function openForm(g) {
+      editing = g || null;
+      $("form").reset(); $("formErr").textContent = "";
+      $("formTitle").textContent = g ? "Изменить товар" : "Новый товар";
+      if (g) { $("fName").value = g.t; $("fPrice").value = g.p; $("fText").value = g.s; $("fCat").value = g.cat; $("fTag").value = g.tag || ""; }
+      $("form").hidden = false; $("form").scrollIntoView({ block: "center" }); $("fName").focus();
+    }
+    // Уменьшает фото, чтобы оно поместилось в памяти браузера
+    async function readPhoto(file) {
+      const url = URL.createObjectURL(file);
+      try {
+        const im = new Image(); im.src = url; await im.decode();
+        const k = Math.min(1, 500 / Math.max(im.width, im.height)), c = document.createElement("canvas");
+        c.width = Math.max(1, Math.round(im.width * k)); c.height = Math.max(1, Math.round(im.height * k));
+        const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+        return c.toDataURL("image/jpeg", 0.8);
+      } finally { URL.revokeObjectURL(url); }
+    }
+
+    $("login").onsubmit = (e) => {
+      e.preventDefault();
+      if ($("pass").value.trim() !== "1234") { $("passErr").textContent = "Неверный пароль. Введите 1234."; return; }
+      $("login").hidden = true; $("panel").hidden = false; draw();
+    };
+    $("add").onclick = () => openForm();
+    $("cancel").onclick = () => ($("form").hidden = true);
+    $("form").onsubmit = async (e) => {
+      e.preventDefault();
+      const t = $("fName").value.trim(), p = Math.round(Number($("fPrice").value)), cat = $("fCat").value, file = $("fPhoto").files[0], old = editing;
+      if (!t) { $("formErr").textContent = "Напишите название товара."; return; }
+      if (!(p >= 1 && p <= 1000000)) { $("formErr").textContent = "Напишите цену от 1 до 1 000 000 сом."; return; }
+      const [ic, c, bg] = LOOK[cat];
+      const g = { ...(old && old.cat === cat ? old : { ...old, ic, c, bg }), id: old ? old.id : Math.max(0, ...goods.map((x) => x.id)) + 1, t, p, cat, s: $("fText").value.trim(), tag: $("fTag").value.trim() };
+      if (file) { try { g.img = await readPhoto(file); } catch (err) { $("formErr").textContent = "Не получилось открыть фото. Выберите другое."; return; } }
+      const next = old ? goods.map((x) => (x.id === g.id ? g : x)) : [g, ...goods];
+      if (commit(next, old ? "Товар изменён" : "Товар добавлен в магазин")) $("form").hidden = true;
+      else $("formErr").textContent = "Не сохранилось: в браузере нет места. Попробуйте без фото.";
+    };
+    $("list").onclick = (e) => {
+      const ed = e.target.closest("[data-edit]"), del = e.target.closest("[data-del]");
+      if (ed) openForm(goods.find((g) => g.id == ed.dataset.edit));
+      if (del) { $("form").hidden = true; commit(goods.filter((g) => g.id != del.dataset.del), "Товар удалён", true); }
+    };
+    $("undo").onclick = () => commit(before, "Вернули");
+    $("reset").onclick = () => { $("form").hidden = true; commit(DEFAULT_GOODS.map((g) => ({ ...g })), "Всё как было", true); };
+  </script>
+</body>
+</html>
