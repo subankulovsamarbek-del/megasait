@@ -345,17 +345,7 @@ if (REVIEWS.length) {
   document.getElementById("reviews").hidden = false;
 }
 
-/* ---------- Мобильное меню ---------- */
-const burger = document.getElementById("burger");
-const navLinks = document.getElementById("navLinks");
 const nav = document.querySelector(".nav");
-function toggleMenu(open) {
-  navLinks.classList.toggle("open", open);
-  burger.setAttribute("aria-expanded", String(open));
-}
-burger.addEventListener("click", () => toggleMenu(!navLinks.classList.contains("open")));
-navLinks.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => toggleMenu(false)));
-document.addEventListener("click", (e) => { if (!nav.contains(e.target)) toggleMenu(false); });
 
 /* ---------- Появление при прокрутке ---------- */
 const io = new IntersectionObserver((entries) => {
